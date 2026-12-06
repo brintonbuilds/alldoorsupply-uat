@@ -3351,7 +3351,7 @@ wMount();
    and walks the customer through emailing it to QUOTE_TO themselves. */
 const QUOTE_TO="info@alldoorsupply.com";
 /* ALL DOOR SEND SETTINGS (keep when updating this file): drawings are sent through Formspree, not send-quote.php. */
-const QUOTE_ENDPOINT="https://formspree.io/f/myeeagvo";
+const QUOTE_ENDPOINT="https://formspree.io/f/mvkrovna"; // Formspree form "Frame Builder Submissions" (contact forms use myeeagvo)
 const jEsc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const jParts=()=>{const fr=J.list.filter(e=>(e.kind||"frame")!=="window"),wn=J.list.filter(e=>e.kind==="window");
   const marks=a=>a.map(x=>x.tb?x.tb.mark:x.I.Mark).filter(Boolean).join(", ");

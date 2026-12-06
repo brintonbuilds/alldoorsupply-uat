@@ -25,7 +25,7 @@ from an older copy kept on a computer.
 When a new package arrives from the tool's developer (the `web/` folder), it posts to
 `/send-quote.php`, which can't run on this host. Re-apply these edits:
 - Search for `ALL DOOR SEND SETTINGS`. Set `QUOTE_ENDPOINT` to the Formspree URL
-  (`https://formspree.io/f/myeeagvo`) instead of the `send-quote.php` line.
+  (`https://formspree.io/f/mvkrovna`, the "Frame Builder Submissions" form; the site's other forms use `myeeagvo`) instead of the `send-quote.php` line.
 - In the Send code under it, keep the `_gotcha`, `_replyto`, `_subject` and `page`
   fields and the `Accept: application/json` header on the `fetch` call, and check
   the reply's `ok` value.
@@ -39,6 +39,7 @@ The `server/` and `pdf-forms/` folders in the package are not used here.
   Formspree (the same service behind the website's contact and quote forms).
 - Formspree emails the drawing to the address set in the Formspree dashboard.
   The email contains a download link to the PDF, not an attachment.
+- Drawings go to their own Formspree form ("Frame Builder Submissions", mvkrovna), which emails nancy@alldoorsupply.com.
 - Submissions count toward the Formspree plan's monthly limit (200 on the
   current plan, shared with all site forms). The plan renews every November 6.
   If it lapses, the Send button stops working but the tool still builds and
