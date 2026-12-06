@@ -1,7 +1,7 @@
 # Frame Builder: how to update it
 
-The Frame Builder is one file: `frame-builder/index.html`. Everything it needs
-(styles, scripts, images) is inside that file. It is live at
+The Frame Builder is `frame-builder/index.html` plus the `frame-builder/vendor/`
+folder (the two PDF libraries). Styles, scripts and images are inside `index.html`. It is live at
 alldoorsupply.com/frame-builder/ and linked from the Resources page.
 
 ## To update it
@@ -12,22 +12,26 @@ alldoorsupply.com/frame-builder/ and linked from the Resources page.
    pencil icon to edit it in place.
 3. Click **Commit changes**. The site updates in about a minute.
 4. Open alldoorsupply.com/frame-builder/ (hard refresh: Ctrl/Cmd + Shift + R),
-   fill in "Your details", and use **Send to Alldoor > Send current shop
-   drawing** to test. See "Testing" below.
+   press **Send to Alldoor**, fill in the form and send to test. See "Testing" below.
 
-Only change this one file. Everything else in the repository is the website, and
+Only change `index.html` (and `vendor/` if a new package ships new libraries). Everything else in the repository is the website, and
 a commit to it goes live right away.
 
 ## Always start from the copy in GitHub
 
 Download `index.html` from GitHub, edit that, and upload it back. Do not start
-from an older copy kept on a computer. The version here has a small change from
-the original: it sends drawings through Formspree instead of a PHP script. In the
-file, search for `ALL DOOR SEND SETTINGS`. The line under it, plus the three
-nearby lines that build the form data (`_gotcha`, `_replyto`, `_subject`) and the
-`Accept: application/json` header on the `fetch` call, make sending work. Keep
-them. If a new version of the file loses them, the Send button will show the
-"couldn't send" message.
+from an older copy kept on a computer.
+
+When a new package arrives from the tool's developer (the `web/` folder), it posts to
+`/send-quote.php`, which can't run on this host. Re-apply these edits:
+- Search for `ALL DOOR SEND SETTINGS`. Set `QUOTE_ENDPOINT` to the Formspree URL
+  (`https://formspree.io/f/myeeagvo`) instead of the `send-quote.php` line.
+- In the Send code under it, keep the `_gotcha`, `_replyto`, `_subject` and `page`
+  fields and the `Accept: application/json` header on the `fetch` call, and check
+  the reply's `ok` value.
+- Replace the package's first line (a preview wrapper) with a normal `<head>`, and keep
+  the title and link-share tags.
+The `server/` and `pdf-forms/` folders in the package are not used here.
 
 ## How sending works
 
@@ -52,7 +56,6 @@ After every update:
 
 ## What this tool loads from the internet
 
-- jsPDF and svg2pdf.js from cdnjs.cloudflare.com and cdn.jsdelivr.net (PDF creation)
-- Google Fonts
+- Google Fonts (optional). jsPDF and svg2pdf.js are served from `vendor/`.
 
 If the PDF button says "The PDF tools didn't load," one of these was blocked.
