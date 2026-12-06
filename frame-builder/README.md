@@ -50,7 +50,7 @@ The `server/` and `pdf-forms/` folders in the package are not used here.
 
 After every update:
 - Build a frame, then download the PDF.
-- Send one drawing to yourself (put your own details in "Your details").
+- Send one job to yourself (put your own email in the Send form).
 - Confirm the email arrives with a working PDF link.
 - Check it on a phone as well as a computer.
 
