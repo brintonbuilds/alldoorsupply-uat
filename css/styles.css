@@ -1771,6 +1771,117 @@ ul { list-style: none; }
 }
 
 /* ============================================================
+   CTA BAR — Frame Builder (Figma "CTA Bar")
+   Red band, icon + copy + white button, centred in one row.
+   ============================================================ */
+.cta-bar {
+  background: var(--red);
+  padding-block: 36px;
+}
+
+.cta-bar__inner {
+  max-width: 1264px; /* Figma: 1440 frame, 120px side padding */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+}
+
+.cta-bar__icon {
+  flex: none;
+  width: 80px;
+  height: 80px;
+}
+
+.cta-bar__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cta-bar__title {
+  font-family: var(--font-head);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: normal;
+  color: var(--white);
+}
+
+.cta-bar__sub {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.85);
+}
+
+.cta-bar__btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 32px;
+  border-radius: 4px;
+  background: var(--white);
+  color: #231f20;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.65px;
+  line-height: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cta-bar__btn:hover,
+.cta-bar__btn:focus-visible {
+  background: #231f20;
+  color: var(--white);
+}
+
+.cta-bar__btn:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .cta-bar {
+    padding-block: 48px;
+  }
+  .cta-bar__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+  .cta-bar__icon {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cta-bar {
+    padding-block: 40px;
+  }
+  .cta-bar__inner {
+    padding-inline: 20px;
+  }
+  .cta-bar__icon {
+    width: 56px;
+    height: 56px;
+  }
+  .cta-bar__title {
+    font-size: 30px;
+  }
+  .cta-bar__btn {
+    width: 100%;
+  }
+}
+
+/* ============================================================
    WHO WE SERVICE (page)
    ============================================================ */
 .who-service-section {
