@@ -98,18 +98,20 @@ ul { list-style: none; }
   background: var(--black);
 }
 
-/* Figma lays the bar out on a 1440 frame: logo at x=177, CTA ending at
-   x=1324. From the 1201px menu breakpoint (32px margins) the margins grow
-   linearly to those values at 1440, then the bar stays centred. */
+/* The bar is laid out on a 1440 frame: logo at x=120 (lined up with the
+   page content), CTA ending at x=1324. From the 1266px menu breakpoint
+   (32px margins) the margins grow linearly to those values at 1440, then
+   the bar stays centred. Seven top-level items need this width — see the
+   hamburger breakpoint below. */
 .nav .container {
   max-width: 1440px;
 }
 
-@media (min-width: 1201px) {
+@media (min-width: 1266px) {
   .nav .container {
     padding-inline:
-      clamp(32px, calc(32px + (100vw - 1201px) * 0.6067), 177px)
-      clamp(32px, calc(32px + (100vw - 1201px) * 0.3515), 116px);
+      clamp(32px, calc(32px + (100vw - 1266px) * 0.5057), 120px)
+      clamp(32px, calc(32px + (100vw - 1266px) * 0.4828), 116px);
   }
 }
 
@@ -137,20 +139,21 @@ ul { list-style: none; }
 .nav__links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 22px;
   /* Figma: links and CTA sit 7px below the logo's centre line */
   margin-top: 14px;
 }
 
 .nav__links a {
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0;
   line-height: normal;
   text-transform: uppercase;
   color: var(--black);
   transition: color var(--nav-fade);
+  white-space: nowrap;
 }
 
 /* Hover feedback for primary links lives in the shared underline
@@ -2338,10 +2341,10 @@ ul { list-style: none; }
   }
 }
 
-/* Below ~1080px the full desktop nav (logo + 5 links + CTA) runs out of
-   breathing room — "Who We Service" starts wrapping and the logo collides
-   with the links — so switch to the hamburger here rather than at mobile. */
-@media (max-width: 1200px) {
+/* Below 1266px the full desktop nav (logo + 7 items + CTA) runs out of
+   breathing room — labels start wrapping and the logo collides with the
+   links — so switch to the hamburger here rather than at mobile. */
+@media (max-width: 1265px) {
   .nav__links { display: none; }
   .nav__hamburger { display: flex; }
 }
@@ -2850,7 +2853,7 @@ ul { list-style: none; }
    - Phone: a 92px bar with a 46px logo (was a 72px logo crammed into the
      same bar), and the open menu's links line up with the logo's left edge.
    ============================================================ */
-@media (max-width: 1200px) {
+@media (max-width: 1265px) {
   .nav__hamburger { margin-right: -10px; }
 }
 
@@ -2891,13 +2894,14 @@ span.nav__toplink { cursor: default; }
 }
 .nav__links span.nav__toplink {
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0;
   line-height: normal;
   text-transform: uppercase;
   color: var(--black);
   transition: color var(--nav-fade);
+  white-space: nowrap;
 }
 .nav--hero .nav__links span.nav__toplink { color: var(--white); }
 .nav--hero.nav--scrolled .nav__links span.nav__toplink,
