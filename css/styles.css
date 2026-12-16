@@ -1745,6 +1745,24 @@ ul { list-style: none; }
   margin-bottom: 26px;
 }
 
+.cta-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .cta-banner__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  .cta-banner__actions .btn-outline-white {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
 .btn-outline-white {
   display: inline-flex;
   align-items: center;
