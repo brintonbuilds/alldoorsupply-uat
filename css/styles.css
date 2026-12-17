@@ -2146,6 +2146,7 @@ ul { list-style: none; }
 
 .footer__col:last-child {
   padding-right: 0;
+  padding-bottom: 40px; /* room under the stacked footer buttons */
 }
 
 .footer__col h4 {
@@ -2192,17 +2193,18 @@ ul { list-style: none; }
    treatment as the nav's .btn-nav; scoped under .footer__col so it beats
    the column's plain-link rules. */
 .footer__col .footer__cta {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 198px;
+  width: 100%;
+  max-width: 240px;
   height: 40px;
   margin-top: 28px;
-  padding-inline: 24px;
+  padding-inline: 12px;
   background: var(--red);
   color: var(--white);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0;
   line-height: normal;
@@ -2213,6 +2215,19 @@ ul { list-style: none; }
 
 .footer__col .footer__cta:hover,
 .footer__col .footer__cta:focus-visible { background: var(--red-hover); color: var(--white); }
+
+/* Second footer button (Frame Builder): outline, stacked under the quote CTA */
+.footer__col .footer__cta + .footer__cta { margin-top: 12px; }
+
+.footer__col .footer__cta--outline {
+  background: transparent;
+  color: var(--red);
+  box-shadow: inset 0 0 0 1.5px var(--red);
+  transition: background 0.2s, color 0.2s;
+}
+
+.footer__col .footer__cta--outline:hover,
+.footer__col .footer__cta--outline:focus-visible { background: var(--red); color: var(--white); }
 
 .footer__bottom {
   background: var(--white);
