@@ -1811,6 +1811,39 @@ ul { list-style: none; }
   height: 80px;
 }
 
+/* Pencil "draws" the dashed line, then rests. Runs only while the bar is
+   on screen (js/main.js adds .is-live) and never with reduced motion. */
+.cta-bar__icon .fb-pencil__body { fill: var(--red); }
+.cta-bar__icon .fb-pencil,
+.cta-bar__icon .fb-draw-mask {
+  transform-box: fill-box;
+}
+.cta-bar__icon .fb-draw-mask { transform-origin: left center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta-bar.is-live .fb-pencil {
+    animation: fb-pencil 6s cubic-bezier(.45,0,.25,1) 0.4s infinite;
+  }
+  .cta-bar.is-live .fb-draw-mask {
+    animation: fb-draw 6s linear 0.4s infinite;
+  }
+}
+
+@keyframes fb-pencil {
+  0%, 100% { transform: translate(0, 0); }
+  9%       { transform: translate(-190px, -36px); }
+  12%      { transform: translate(-190px, -36px); }
+  36%      { transform: translate(-23px, -36px); }
+  46%      { transform: translate(0, 0); }
+}
+
+@keyframes fb-draw {
+  0%       { transform: scaleX(1); }
+  9%, 12%  { transform: scaleX(0); }
+  36%      { transform: scaleX(1); }
+  100%     { transform: scaleX(1); }
+}
+
 .cta-bar__text {
   display: flex;
   flex-direction: column;

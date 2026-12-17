@@ -49,4 +49,15 @@
     updateNavState();
   }
 
+  /* --- CTA bar icon: animate only while the bar is on screen -------- */
+  var ctaBars = document.querySelectorAll('.cta-bar');
+  if (ctaBars.length && 'IntersectionObserver' in window) {
+    var ctaObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle('is-live', entry.isIntersecting);
+      });
+    }, { threshold: 0.6 });
+    ctaBars.forEach(function (bar) { ctaObserver.observe(bar); });
+  }
+
 })();
